@@ -37,10 +37,16 @@ public class Gamemanager_Shooter : MonoBehaviour
 
     void EndGame()
     {
+        // 현재 점수 불러오기
         int lastScore = PlayerPrefs.GetInt("Score", 0);
-        PlayerPrefs.SetInt("LastScore_Shooter", lastScore); // 기록용
-        PlayerPrefs.SetInt("Score", 0);
+
+        // NPC가 읽을 수 있는 키로 저장
+        PlayerPrefs.SetInt("LastScore_Shooter", lastScore);
         PlayerPrefs.Save();
+
+        Debug.Log($"[Shooter] 게임 종료! 최종 점수: {lastScore}");
+
+        // 점수 리셋은 메인씬으로 복귀 후 새 게임 시작 시점에서 처리
         gameEnded = true;
         SceneManager.LoadScene("MainScene");
 
