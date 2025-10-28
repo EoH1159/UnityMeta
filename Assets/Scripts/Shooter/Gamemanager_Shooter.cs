@@ -37,18 +37,24 @@ public class Gamemanager_Shooter : MonoBehaviour
 
     void EndGame()
     {
+        if (gameEnded) return;
+        gameEnded = true;
+        StartCoroutine(SaveAndReturn());
+
+    }
+    IEnumerator SaveAndReturn()
+    {
         // 현재 점수 불러오기
         int lastScore = PlayerPrefs.GetInt("Score", 0);
 
-        // NPC가 읽을 수 있는 키로 저장
+        // 저장
         PlayerPrefs.SetInt("LastScore_Shooter", lastScore);
         PlayerPrefs.Save();
+        Debug.Log($"[SAVE] LastScore_Shooter = {lastScore}");
 
-        Debug.Log($"[Shooter] 게임 종료! 최종 점수: {lastScore}");
+        // 1프레임(또는 약간의 시간) 기다린 후 씬 전환
+        yield return new WaitForEndOfFrame();
 
-        // 점수 리셋은 메인씬으로 복귀 후 새 게임 시작 시점에서 처리
-        gameEnded = true;
         SceneManager.LoadScene("MainScene");
-
     }
 }
